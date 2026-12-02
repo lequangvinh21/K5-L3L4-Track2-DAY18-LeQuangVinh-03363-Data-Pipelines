@@ -1,0 +1,135 @@
+{
+  "M1": {
+    "batch_shipment_ids": [
+      "LX-1001",
+      "LX-1002",
+      "LX-1003",
+      "LX-1004",
+      "LX-1005",
+      "LX-1006",
+      "LX-1007",
+      "LX-1008",
+      "LX-HOP-001"
+    ],
+    "batch_saw_delete": false,
+    "batch_saw_intermediate_failed": false,
+    "cdc_delete_events": [
+      {
+        "key": "LX-DEL-001",
+        "value": {
+          "op": "d",
+          "lsn": 14,
+          "ts_ms": 1764664000000,
+          "before": {
+            "cod_amount_vnd": 1500000,
+            "depot_id": "HN-CG",
+            "shipment_id": "LX-DEL-001",
+            "status": "CREATED",
+            "updated_at_ms": 1764657900000
+          },
+          "after": null,
+          "source": {
+            "db": "logix_ops",
+            "table": "cod_shipments"
+          }
+        }
+      }
+    ],
+    "tombstone_events": [
+      {
+        "key": "LX-DEL-001",
+        "value": null
+      }
+    ],
+    "cdc_hop_statuses": [
+      "CREATED",
+      "IN_TRANSIT",
+      "DELIVERY_FAILED",
+      "COD_COLLECTED"
+    ]
+  },
+  "M2": {
+    "counts_order_outbox_after_rollback": [
+      0,
+      0
+    ],
+    "counts_order_outbox_after_commit": [
+      1,
+      1
+    ],
+    "message": {
+      "topic": "logix.outbox.event.Shipment",
+      "partition": 5,
+      "offset": 0,
+      "key": "LX-PROOF",
+      "value": {
+        "cod_amount_vnd": 100000,
+        "depot_id": "HN-CG",
+        "shipment_id": "LX-PROOF",
+        "status": "CREATED"
+      },
+      "headers": {
+        "event_id": "evt-proof",
+        "event_type": "ShipmentCreated"
+      }
+    }
+  },
+  "M3": {
+    "crash_after_n": 4,
+    "golden_count": 5,
+    "golden_total_cod_vnd": 2650000,
+    "golden_sha256": "f5f296713454475e004e49ab7498628792136ceb80a7d33386b326610398fa56",
+    "merge_count": 5,
+    "merge_total_cod_vnd": 2650000,
+    "merge_sha256": "f5f296713454475e004e49ab7498628792136ceb80a7d33386b326610398fa56",
+    "append_baseline_count": 12,
+    "append_baseline_total_cod_vnd": 7850000,
+    "append_baseline_sha256": "36500a95a427a657bf933683aac3d732066c0058c726718eccfc95d3eb9b17a9",
+    "append_count": 16,
+    "append_total_cod_vnd": 10900000,
+    "append_sha256": "dee53df504e0ee3aac0a9cf1693b59cbd8e6546148a0b3c4fa2dfb324e94b65b",
+    "merge_matches_golden": true,
+    "append_corrupted": true,
+    "replay_extra_rows": 4
+  },
+  "M4": {
+    "lag_while_paused_bytes": 50918,
+    "alert_triggered": true,
+    "lag_after_heartbeat_bytes": 0,
+    "retained_wal_after_drop_bytes": 0
+  },
+  "M5": {
+    "v1_baseline": {
+      "compatible": true,
+      "registered_version": 1,
+      "breaking_fields": [],
+      "reasons": []
+    },
+    "v2_additive_with_default": {
+      "compatible": true,
+      "registered_version": 2,
+      "breaking_fields": [],
+      "reasons": []
+    },
+    "v3_breaking_required_no_default": {
+      "compatible": false,
+      "registered_version": null,
+      "breaking_fields": [
+        "customs_clearance_code"
+      ],
+      "reasons": [
+        "New required field customs_clearance_code has no default"
+      ]
+    },
+    "v4_breaking_type_change": {
+      "compatible": false,
+      "registered_version": null,
+      "breaking_fields": [
+        "cod_amount_vnd"
+      ],
+      "reasons": [
+        "cod_amount_vnd changed type from int to string"
+      ]
+    }
+  }
+}
